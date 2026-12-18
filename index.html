@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cenone al Kennedy · Capodanno 2027 con notte in hotel · Club Hotel Kennedy Roccella Ionica</title>
-<meta name="description" content="Gran Cenone di Capodanno al Club Hotel Kennedy di Roccella Ionica: cena di gala del 31 dicembre, brindisi di mezzanotte, una notte in camera e colazione del 1° gennaio in un unico pacchetto.">
+<meta name="description" content="Gran Cenone di Capodanno al Club Hotel Kennedy di Roccella Ionica: cena di gala del 31 dicembre e una notte in hotel. Camera doppia, Suite JFK o Suite Onassis, da € 360 in due con il cenone.">
 <meta name="theme-color" content="#4A0F15">
 
 <!-- Anteprima quando il link viene condiviso (WhatsApp, Instagram, Facebook).
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://centy96.github.io/cenone-al-kennedy/">
 <meta property="og:title" content="Cenone al Kennedy: Capodanno con notte in hotel">
-<meta property="og:description" content="Cena di gala del 31 dicembre e una notte in camera al Club Hotel Kennedy di Roccella Ionica.">
+<meta property="og:description" content="Cena di gala del 31 dicembre e una notte al Club Hotel Kennedy di Roccella Ionica. Da € 360 in due.">
 <meta property="og:image" content="https://centy96.github.io/cenone-al-kennedy/img/og-cenone.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -265,12 +265,33 @@ a{color:inherit}
 .nastro--obliquo .rombo{color:var(--bordeaux)}
 
 /* ================= PACCHETTO ================= */
-.pacchetto__griglia{display:grid;gap:clamp(2.5rem, 6vw, 5rem);align-items:center}
-@media (min-width: 900px){.pacchetto__griglia{grid-template-columns:.8fr 1.2fr}}
+.suite-griglia{display:grid;gap:clamp(2.5rem, 5vw, 3.5rem);margin-top:clamp(2.5rem, 5vw, 3.5rem)}
+.suite{--tinta:var(--bordeaux);display:grid;grid-template-columns:clamp(8.5rem, 38%, 13rem) minmax(0,1fr);gap:clamp(1.1rem, 4vw, 2rem);align-items:center}
+.suite--jfk{--tinta:var(--petrolio)}
+.suite--doppia{--tinta:#5C3A1E}
+.suite h3{font-family:var(--titolo);font-weight:600;font-size:clamp(1.25rem, 5vw, 1.6rem);line-height:1.15;letter-spacing:.02em;color:var(--tinta);margin:0 0 .5rem}
+.suite__dati p{margin:0;color:var(--inchiostro-2);line-height:1.45}
+.voci{margin:1rem 0 0}
+.voci div{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.3rem 0}
+.voci dt{color:var(--inchiostro-2)}
+.voci dd{margin:0;white-space:nowrap;font-weight:500}
+.voci__totale{border-top:1px solid rgba(128,97,42,.45);margin-top:.3rem}
+.voci .voci__totale dt{color:var(--inchiostro)}
+.voci .voci__totale dd{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.3;color:var(--tinta)}
+.pulsante--suite{width:100%;margin-top:.9rem;padding-inline:.75rem;background:var(--tinta);border-color:var(--tinta);color:var(--oro-chiaro)}
+.pulsante--suite:hover{box-shadow:0 12px 24px -12px var(--tinta)}
+@media (min-width: 900px){
+  .suite-griglia{grid-template-columns:repeat(3, 1fr);gap:clamp(2rem, 4vw, 3.5rem)}
+  .suite{grid-template-columns:1fr;grid-template-rows:auto 1fr;justify-items:center;align-items:stretch;gap:1.5rem}
+  .suite .portachiavi{width:12.5rem}
+  .suite__dati{width:100%;display:flex;flex-direction:column}
+  .suite__dati h3,.suite__dati p{text-align:center}
+  .suite__dati .voci{margin-top:auto;padding-top:1rem}
+}
+.comprende{margin-top:clamp(4rem, 9vw, 6.5rem)}
 
-.portachiavi-zona{display:flex;flex-direction:column;align-items:center;gap:1.1rem}
 .portachiavi{
-  position:relative;display:block;width:min(64vw, 300px);aspect-ratio:300/500;
+  position:relative;display:block;width:100%;aspect-ratio:300/500;
   padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;
   transform-origin:50% 11.6%;
   perspective:1100px;
@@ -285,19 +306,19 @@ a{color:inherit}
 .faccia svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 22px 20px rgba(60,20,10,.28)) drop-shadow(0 2px 3px rgba(60,20,10,.3))}
 /* il testo segue la sagoma: ogni riga sta dove il rombo è abbastanza largo */
 .riga{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;line-height:1}
-.riga--stelle{top:35.5%;color:var(--oro);letter-spacing:.32em;font-size:6cqw;padding-left:.32em}
-.riga--grande{top:46%;font-family:var(--display);font-size:18cqw;color:var(--oro-chiaro)}
-.riga--piccola{top:53.5%;font-style:italic;font-size:5.6cqw;color:rgba(244,236,221,.85)}
-.riga--nome{top:60%;font-family:var(--titolo);font-weight:500;font-size:5.3cqw;letter-spacing:.04em}
-.riga--nota{top:65%;font-style:italic;font-size:5.2cqw;color:rgba(244,236,221,.8)}
-.riga--anno{top:77%;font-family:var(--testo);font-size:10.5cqw;color:var(--oro);letter-spacing:.02em}
-.portachiavi__aiuto{margin:0;font-style:italic;font-size:1rem;color:var(--inchiostro-2);display:flex;align-items:center;gap:.5rem}
+.riga--stelle{top:35.5%;color:var(--oro);letter-spacing:.28em;font-size:6cqw;padding-left:.28em}
+.riga--nome{top:43.5%;font-family:var(--titolo);font-weight:600;font-size:8.6cqw;letter-spacing:.03em}
+.riga--grande{top:54%;font-family:var(--display);font-size:19cqw;color:var(--oro-chiaro)}
+.riga--piccola{top:63.5%;font-style:italic;font-size:8.6cqw;color:var(--crema)}
+.riga--anno{top:75%;font-family:var(--testo);font-size:10cqw;color:var(--oro);letter-spacing:.02em}
+.portachiavi__aiuto{margin:2.25rem 0 0;justify-content:center;font-style:italic;font-size:1rem;color:var(--inchiostro-2);display:flex;align-items:center;gap:.5rem}
 .portachiavi__aiuto::before{content:"";width:.9rem;height:.9rem;border:1px solid var(--oro-scuro);border-radius:50%;flex:none}
 .anima .portachiavi__aiuto::before{animation:tocca 2.2s ease-out infinite}
 @keyframes tocca{0%{transform:scale(.6);opacity:1}70%,100%{transform:scale(1.6);opacity:0}}
 
 .inclusi{list-style:none;margin:0;padding:0;border-top:1px solid rgba(128,97,42,.35)}
 .inclusi li{display:grid;grid-template-columns:1.2rem 1fr;gap:.9rem;padding:1.15rem 0;border-bottom:1px solid rgba(128,97,42,.35)}
+@media (min-width: 900px){.inclusi{display:grid;grid-template-columns:1fr 1fr;column-gap:3.5rem}}
 .inclusi .rombo{color:var(--bordeaux);margin-top:.45rem}
 .inclusi h3{font-family:var(--titolo);font-weight:600;font-size:1.08rem;letter-spacing:.03em;margin:0;color:var(--inchiostro)}
 .inclusi p{margin:.2rem 0 0;color:var(--inchiostro-2);max-width:var(--misura)}
@@ -372,6 +393,23 @@ a{color:inherit}
 .anima .campo input[aria-invalid="true"]{animation:scuoti .4s ease}
 @keyframes scuoti{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 
+.scelte{border:0;padding:0;margin:0 0 1.25rem;min-width:0;gap:.6rem}
+.scelte legend{padding:0;margin-bottom:.35rem;font-family:var(--titolo);font-weight:500;font-size:.92rem;letter-spacing:.04em;color:var(--oro-chiaro)}
+.campo .scelta{position:relative;display:block;cursor:pointer;letter-spacing:0}
+.campo .scelta input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.scelta__box{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem .9rem;border:1px solid rgba(201,163,91,.4);border-radius:3px;background:rgba(0,0,0,.18);transition:background-color .2s, border-color .2s, color .2s}
+.scelta__nome{font-weight:600;font-size:1.1rem;color:var(--crema)}
+.scelta__prezzo{font-family:var(--testo);font-size:1.05rem;color:rgba(244,236,221,.75)}
+.scelta:hover .scelta__box{border-color:var(--oro)}
+.scelta input:checked + .scelta__box{background:var(--oro);border-color:var(--oro)}
+.scelta input:checked + .scelta__box > *{color:var(--bordeaux-scuro)}
+.scelta input:focus-visible + .scelta__box{outline:2px solid var(--oro-chiaro);outline-offset:3px}
+.capienza{margin:-.6rem 0 1.25rem;font-style:italic;font-size:1rem;color:rgba(244,236,221,.7)}
+.voci--modulo{margin:0 0 .6rem}
+.voci--modulo div[hidden]{display:none}
+.voci--modulo dt{color:rgba(244,236,221,.78)}
+.voci--modulo dd{color:var(--crema)}
+
 .ospiti{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .contatore{display:flex;align-items:stretch;border:1px solid rgba(201,163,91,.4);border-radius:3px;background:rgba(0,0,0,.18);height:3rem}
 .contatore button{
@@ -428,7 +466,7 @@ a{color:inherit}
 .barra.visibile{transform:none}
 .barra__testo{line-height:1.2}
 .barra__testo strong{display:block;font-family:var(--display);font-size:1.3rem;color:var(--oro-chiaro)}
-.barra__testo span{font-style:italic;font-size:.92rem;color:rgba(244,236,221,.75)}
+.barra__testo > span{font-style:italic;font-size:.92rem;color:rgba(244,236,221,.75)}
 .barra .pulsante{min-height:2.9rem;padding:.6rem 1.25rem}
 @media (min-width: 900px){.barra{display:none}}
 @media (max-width: 899px){.piede{padding-bottom:6.5rem}}
@@ -511,8 +549,12 @@ a{color:inherit}
     "telephone":"+39 0964 863384"
   },
   "image":["https://centy96.github.io/cenone-al-kennedy/img/locandina-cenone.jpg"],
-  "description":"Cena di gala del 31 dicembre, brindisi di mezzanotte, una notte in camera e colazione del 1° gennaio.",
-  "offers":{"@type":"Offer","price":"180","priceCurrency":"EUR","availability":"https://schema.org/LimitedAvailability"},
+  "description":"Cena di gala del 31 dicembre e una notte in camera doppia, nella Suite JFK o nella Suite Onassis.",
+  "offers":[
+    {"@type":"Offer","name":"Camera doppia e cenone per due","price":"360","priceCurrency":"EUR"},
+    {"@type":"Offer","name":"Suite JFK e cenone per due","price":"400","priceCurrency":"EUR"},
+    {"@type":"Offer","name":"Suite Onassis e cenone per due","price":"450","priceCurrency":"EUR"}
+  ],
   "organizer":{"@type":"Organization","name":"Club Hotel Kennedy","url":"https://www.clubhotelkennedy.com"}
 }
 </script>
@@ -532,7 +574,7 @@ a{color:inherit}
     </linearGradient>
   </defs>
   <symbol id="tag-corpo" viewBox="0 0 300 500">
-    <path d="M150 62 L284 280 L150 488 L16 280 Z" fill="#6B1820" stroke="#6B1820" stroke-width="22" stroke-linejoin="round"/>
+    <path d="M150 62 L284 280 L150 488 L16 280 Z" style="fill:var(--tinta,#6B1820);stroke:var(--tinta,#6B1820)" stroke-width="22" stroke-linejoin="round"/>
     <path d="M150 62 L284 280 L150 488 L16 280 Z" fill="url(#archi-tag)"/>
     <path d="M150 96 L265 280 L150 452 L35 280 Z" fill="none" stroke="#C9A35B" stroke-width="1.6" stroke-linejoin="round"/>
     <circle cx="150" cy="96" r="12" fill="#2a080c"/>
@@ -566,16 +608,17 @@ a{color:inherit}
         <h1><span class="parola" style="--i:0">Cenone</span> <span class="parola" style="--i:1">al</span> <span class="parola" style="--i:2">Kennedy</span></h1>
         <p class="hero__data" data-entra style="--i:2">Giovedì 31 dicembre 2026</p>
         <p class="hero__luogo" data-entra style="--i:3">Roccella Ionica, sulla costa ionica</p>
-        <p class="hero__lead" data-entra style="--i:4">La cena di gala dell’ultimo dell’anno e una notte in camera, in un unico pacchetto. Brindi a mezzanotte e sali in camera, senza pensare alla strada del ritorno.</p>
+        <p class="hero__lead" data-entra style="--i:4">La cena di gala dell’ultimo dell’anno e una notte in hotel, in camera doppia o in suite fronte mare. Brindi a mezzanotte e sali in camera, senza pensare alla strada del ritorno.</p>
 
         <p class="hero__prezzo" data-entra style="--i:5">
-          <span class="cifra">€ <span data-prezzo>180</span></span>
-          <span class="nota">a persona, cenone e camera inclusi</span>
+          <span class="nota">da</span>
+          <span class="cifra">€ <span data-da>360</span></span>
+          <span class="nota">in due, camera e cenone inclusi</span>
         </p>
 
         <div class="hero__azioni" data-entra style="--i:6">
-          <a class="pulsante pulsante--oro" href="#prenota">Prenota il pacchetto</a>
-          <a class="pulsante pulsante--filo" href="#pacchetto">Cosa è incluso</a>
+          <a class="pulsante pulsante--oro" href="#pacchetto">Scegli la tua camera</a>
+          <a class="pulsante pulsante--filo" href="#menu">Guarda il menù</a>
         </div>
 
         <div class="conto" data-conto data-entra style="--i:7" role="timer">
@@ -609,7 +652,9 @@ a{color:inherit}
     <div class="nastro__gruppo">
       <span>Gran Cenone di gala</span><span class="rombo"></span>
       <span>Brindisi di mezzanotte</span><span class="rombo"></span>
-      <span>Una notte in camera</span><span class="rombo"></span>
+      <span>Camera doppia</span><span class="rombo"></span>
+      <span>Suite JFK</span><span class="rombo"></span>
+      <span>Suite Onassis</span><span class="rombo"></span>
       <span>Colazione del 1° gennaio</span><span class="rombo"></span>
       <span>Musica dal vivo</span><span class="rombo"></span>
       <span>Roccella Ionica</span><span class="rombo"></span>
@@ -617,7 +662,9 @@ a{color:inherit}
     <div class="nastro__gruppo">
       <span>Gran Cenone di gala</span><span class="rombo"></span>
       <span>Brindisi di mezzanotte</span><span class="rombo"></span>
-      <span>Una notte in camera</span><span class="rombo"></span>
+      <span>Camera doppia</span><span class="rombo"></span>
+      <span>Suite JFK</span><span class="rombo"></span>
+      <span>Suite Onassis</span><span class="rombo"></span>
       <span>Colazione del 1° gennaio</span><span class="rombo"></span>
       <span>Musica dal vivo</span><span class="rombo"></span>
       <span>Roccella Ionica</span><span class="rombo"></span>
@@ -625,41 +672,118 @@ a{color:inherit}
   </div>
 </div>
 
-<!-- ============ PACCHETTO ============ -->
+<!-- ============ SUITE ============ -->
 <section class="sezione su-marmo" id="pacchetto" aria-labelledby="t-pacchetto">
-  <div class="contenitore pacchetto__griglia">
+  <div class="contenitore">
+    <h2 class="titolo-sezione" id="t-pacchetto" data-rivela>Scegli la tua camera</h2>
+    <p class="sottotitolo" data-rivela style="--i:1">Una camera doppia o una delle due suite fronte mare, per la notte del 31 dicembre. Al prezzo della camera si aggiunge il cenone, € <span data-cenone>100</span> a persona.</p>
 
-    <div class="portachiavi-zona" data-rivela>
-      <button type="button" class="portachiavi" data-portachiavi aria-pressed="false" aria-label="Gira il portachiavi per vedere gli orari della camera">
-        <svg class="portachiavi__anello" viewBox="0 0 300 500" aria-hidden="true"><circle cx="150" cy="58" r="40" fill="none" stroke="url(#ottone)" stroke-width="6"/></svg>
-        <span class="carta" data-carta>
-          <span class="faccia faccia--fronte" aria-hidden="true">
-            <svg viewBox="0 0 300 500"><use href="#tag-corpo"/></svg>
-            <span class="riga riga--stelle">★★★★</span>
-            <span class="riga riga--grande">€ <span data-prezzo data-conta>180</span></span>
-            <span class="riga riga--piccola">a persona</span>
-            <span class="riga riga--nome">Club Hotel Kennedy</span>
-            <span class="riga riga--nota">Cenone + camera</span>
-            <span class="riga riga--anno">2027</span>
+    <div class="suite-griglia">
+      <article class="suite suite--doppia" data-rivela style="--i:1" aria-labelledby="t-doppia">
+        <button type="button" class="portachiavi" data-portachiavi="doppia" aria-pressed="false">
+          <svg class="portachiavi__anello" viewBox="0 0 300 500" aria-hidden="true"><circle cx="150" cy="58" r="40" fill="none" stroke="url(#ottone)" stroke-width="6"/></svg>
+          <span class="carta">
+            <span class="faccia faccia--fronte" aria-hidden="true">
+              <svg viewBox="0 0 300 500"><use href="#tag-corpo"/></svg>
+              <span class="riga riga--stelle">★★★★</span>
+              <span class="riga riga--nome">Doppia</span>
+              <span class="riga riga--grande">€ <span data-coppia="doppia" data-conta>360</span></span>
+              <span class="riga riga--piccola">in due</span>
+              <span class="riga riga--anno">2027</span>
+            </span>
+            <span class="faccia faccia--retro" aria-hidden="true">
+              <svg viewBox="0 0 300 500"><use href="#tag-corpo"/></svg>
+              <span class="riga riga--stelle">★★★★</span>
+              <span class="riga riga--nome">Doppia</span>
+              <span class="riga riga--grande">€ <span data-testa="doppia">180</span></span>
+              <span class="riga riga--piccola">a persona</span>
+              <span class="riga riga--anno">2027</span>
+            </span>
           </span>
-          <!-- MODIFICA: orari di check-in e check-out sul retro del portachiavi -->
-          <span class="faccia faccia--retro" aria-hidden="true">
-            <svg viewBox="0 0 300 500"><use href="#tag-corpo"/></svg>
-            <span class="riga riga--stelle">★★★★</span>
-            <span class="riga riga--grande">31.12</span>
-            <span class="riga riga--piccola">check-in dalle 15:00</span>
-            <span class="riga riga--nome">Club Hotel Kennedy</span>
-            <span class="riga riga--nota">check-out alle 12:00</span>
-            <span class="riga riga--anno">2027</span>
+        </button>
+        <div class="suite__dati">
+          <h3 id="t-doppia">Camera doppia</h3>
+          <p>La scelta più semplice: il cenone, il brindisi e una camera per due.</p>
+          <dl class="voci">
+            <div><dt>Una notte</dt><dd>€ <span data-notte="doppia">160</span></dd></div>
+            <div><dt>Cenone per due</dt><dd>€ <span data-cenone-due>200</span></dd></div>
+            <div class="voci__totale"><dt>In due</dt><dd>€ <span data-coppia="doppia">360</span></dd></div>
+          </dl>
+          <a class="pulsante pulsante--suite" href="#prenota" data-scegli="doppia">Scegli la doppia</a>
+        </div>
+      </article>
+      <article class="suite suite--jfk" data-rivela style="--i:2" aria-labelledby="t-jfk">
+        <button type="button" class="portachiavi" data-portachiavi="jfk" aria-pressed="false">
+          <svg class="portachiavi__anello" viewBox="0 0 300 500" aria-hidden="true"><circle cx="150" cy="58" r="40" fill="none" stroke="url(#ottone)" stroke-width="6"/></svg>
+          <span class="carta">
+            <span class="faccia faccia--fronte" aria-hidden="true">
+              <svg viewBox="0 0 300 500"><use href="#tag-corpo"/></svg>
+              <span class="riga riga--stelle">★★★★</span>
+              <span class="riga riga--nome">JFK</span>
+              <span class="riga riga--grande">€ <span data-coppia="jfk" data-conta>400</span></span>
+              <span class="riga riga--piccola">in due</span>
+              <span class="riga riga--anno">2027</span>
+            </span>
+            <span class="faccia faccia--retro" aria-hidden="true">
+              <svg viewBox="0 0 300 500"><use href="#tag-corpo"/></svg>
+              <span class="riga riga--stelle">★★★★</span>
+              <span class="riga riga--nome">JFK</span>
+              <span class="riga riga--grande">€ <span data-testa="jfk">200</span></span>
+              <span class="riga riga--piccola">a persona</span>
+              <span class="riga riga--anno">2027</span>
+            </span>
           </span>
-        </span>
-      </button>
-      <p class="portachiavi__aiuto" data-aiuto>Tocca il portachiavi per girarlo</p>
+        </button>
+        <div class="suite__dati">
+          <h3 id="t-jfk">Suite JFK</h3>
+          <p>Fronte mare, con vasca idromassaggio e interni di design.</p>
+          <dl class="voci">
+            <div><dt>Una notte</dt><dd>€ <span data-notte="jfk">200</span></dd></div>
+            <div><dt>Cenone per due</dt><dd>€ <span data-cenone-due>200</span></dd></div>
+            <div class="voci__totale"><dt>In due</dt><dd>€ <span data-coppia="jfk">400</span></dd></div>
+          </dl>
+          <a class="pulsante pulsante--suite" href="#prenota" data-scegli="jfk">Scegli JFK</a>
+        </div>
+      </article>
+      <article class="suite suite--onassis" data-rivela style="--i:3" aria-labelledby="t-onassis">
+        <button type="button" class="portachiavi" data-portachiavi="onassis" aria-pressed="false">
+          <svg class="portachiavi__anello" viewBox="0 0 300 500" aria-hidden="true"><circle cx="150" cy="58" r="40" fill="none" stroke="url(#ottone)" stroke-width="6"/></svg>
+          <span class="carta">
+            <span class="faccia faccia--fronte" aria-hidden="true">
+              <svg viewBox="0 0 300 500"><use href="#tag-corpo"/></svg>
+              <span class="riga riga--stelle">★★★★</span>
+              <span class="riga riga--nome">Onassis</span>
+              <span class="riga riga--grande">€ <span data-coppia="onassis" data-conta>450</span></span>
+              <span class="riga riga--piccola">in due</span>
+              <span class="riga riga--anno">2027</span>
+            </span>
+            <span class="faccia faccia--retro" aria-hidden="true">
+              <svg viewBox="0 0 300 500"><use href="#tag-corpo"/></svg>
+              <span class="riga riga--stelle">★★★★</span>
+              <span class="riga riga--nome">Onassis</span>
+              <span class="riga riga--grande">€ <span data-testa="onassis">225</span></span>
+              <span class="riga riga--piccola">a persona</span>
+              <span class="riga riga--anno">2027</span>
+            </span>
+          </span>
+        </button>
+        <div class="suite__dati">
+          <h3 id="t-onassis">Suite Onassis</h3>
+          <p>Con spa privata in camera: vasca idromassaggio Jacuzzi con vista sul mare e sauna.</p>
+          <dl class="voci">
+            <div><dt>Una notte</dt><dd>€ <span data-notte="onassis">250</span></dd></div>
+            <div><dt>Cenone per due</dt><dd>€ <span data-cenone-due>200</span></dd></div>
+            <div class="voci__totale"><dt>In due</dt><dd>€ <span data-coppia="onassis">450</span></dd></div>
+          </dl>
+          <a class="pulsante pulsante--suite" href="#prenota" data-scegli="onassis">Scegli Onassis</a>
+        </div>
+      </article>
     </div>
+    <p class="portachiavi__aiuto" data-rivela>Tocca un portachiavi per vedere il prezzo a persona</p>
 
-    <div>
-      <h2 class="titolo-sezione" id="t-pacchetto" data-rivela>Cosa comprende</h2>
-      <p class="sottotitolo" data-rivela style="--i:1">Un solo prezzo per tutta la notte di Capodanno, dalla cena alla colazione.</p>
+    <div class="comprende">
+      <h2 class="titolo-sezione" data-rivela>Cosa comprende</h2>
+      <p class="sottotitolo" data-rivela style="--i:1">Con qualsiasi camera, dalla cena alla colazione.</p>
 
       <!-- MODIFICA: verifica che le voci incluse corrispondano all'offerta reale -->
       <ul class="inclusi">
@@ -680,8 +804,8 @@ a{color:inherit}
         <li data-rivela style="--i:3">
           <span class="rombo" aria-hidden="true"></span>
           <div>
-            <h3>Una notte in camera</h3>
-            <p>Camera doppia per la notte del 31 dicembre: dalla sala alla stanza bastano due passi.</p>
+            <h3>Una notte in hotel</h3>
+            <p>In camera doppia o in suite, per la notte del 31 dicembre: dalla sala alla stanza bastano due passi.</p>
           </div>
         </li>
         <li data-rivela style="--i:4">
@@ -693,12 +817,7 @@ a{color:inherit}
         </li>
       </ul>
 
-      <!-- MODIFICA: prezzi bambini e supplementi -->
-      <p class="condizioni" data-rivela style="--i:5">
-        Prezzo a persona in camera doppia.
-        <strong>Bambini da 3 a 12 anni: € <span data-prezzo-bambini>90</span></strong>, sotto i 3 anni gratis.
-        Supplemento camera singola: € 40.
-      </p>
+      <p class="condizioni" data-rivela style="--i:5">Venite con i bambini? Scrivilo nella richiesta: il prezzo per loro te lo conferma l’hotel.</p>
     </div>
 
   </div>
@@ -827,19 +946,19 @@ a{color:inherit}
 <div class="nastro nastro--obliquo" data-nastro data-inverso aria-hidden="true">
   <div class="nastro__binario">
     <div class="nastro__gruppo">
-      <span>Cenone + camera € <span data-prezzo>180</span> a persona</span><span class="rombo"></span>
-      <span>Posti limitati</span><span class="rombo"></span>
+      <span>Camera doppia e cenone € <span data-coppia="doppia">360</span> in due</span><span class="rombo"></span>
       <span>Prenota il tuo Capodanno</span><span class="rombo"></span>
-      <span>Cenone + camera € <span data-prezzo>180</span> a persona</span><span class="rombo"></span>
-      <span>Posti limitati</span><span class="rombo"></span>
+      <span>Suite JFK e cenone € <span data-coppia="jfk">400</span> in due</span><span class="rombo"></span>
+      <span>Prenota il tuo Capodanno</span><span class="rombo"></span>
+      <span>Suite Onassis e cenone € <span data-coppia="onassis">450</span> in due</span><span class="rombo"></span>
       <span>Prenota il tuo Capodanno</span><span class="rombo"></span>
     </div>
     <div class="nastro__gruppo">
-      <span>Cenone + camera € <span data-prezzo>180</span> a persona</span><span class="rombo"></span>
-      <span>Posti limitati</span><span class="rombo"></span>
+      <span>Camera doppia e cenone € <span data-coppia="doppia">360</span> in due</span><span class="rombo"></span>
       <span>Prenota il tuo Capodanno</span><span class="rombo"></span>
-      <span>Cenone + camera € <span data-prezzo>180</span> a persona</span><span class="rombo"></span>
-      <span>Posti limitati</span><span class="rombo"></span>
+      <span>Suite JFK e cenone € <span data-coppia="jfk">400</span> in due</span><span class="rombo"></span>
+      <span>Prenota il tuo Capodanno</span><span class="rombo"></span>
+      <span>Suite Onassis e cenone € <span data-coppia="onassis">450</span> in due</span><span class="rombo"></span>
       <span>Prenota il tuo Capodanno</span><span class="rombo"></span>
     </div>
   </div>
@@ -850,7 +969,7 @@ a{color:inherit}
   <div class="contenitore prenota__griglia">
     <div class="prenota__intro">
       <h2 class="titolo-sezione" id="t-prenota" data-rivela>Prenota il tuo Capodanno</h2>
-      <p class="sottotitolo" data-rivela style="--i:1">Posti in sala e camere sono limitati.</p>
+      <p class="sottotitolo" data-rivela style="--i:1">Camera doppia, Suite JFK o Suite Onassis.</p>
       <p data-rivela style="--i:2">Compila la richiesta: la ricevi già scritta, pronta da inviare all’hotel. Ti ricontattiamo per confermare camera e tavolo.</p>
       <p data-rivela style="--i:3">Preferisci parlarne a voce? Chiamaci o scrivici.</p>
       <ul class="contatti" data-rivela style="--i:4">
@@ -876,6 +995,21 @@ a{color:inherit}
     </div>
 
     <form class="modulo" id="modulo" novalidate data-rivela style="--i:1">
+      <fieldset class="campo scelte">
+        <legend>La tua camera</legend>
+        <label class="scelta">
+          <input type="radio" name="camera" value="doppia" checked>
+          <span class="scelta__box"><span class="scelta__nome">Camera doppia</span><span class="scelta__prezzo">€ <span data-notte="doppia">160</span></span></span>
+        </label>
+        <label class="scelta">
+          <input type="radio" name="camera" value="jfk">
+          <span class="scelta__box"><span class="scelta__nome">Suite JFK</span><span class="scelta__prezzo">€ <span data-notte="jfk">200</span></span></span>
+        </label>
+        <label class="scelta">
+          <input type="radio" name="camera" value="onassis">
+          <span class="scelta__box"><span class="scelta__nome">Suite Onassis</span><span class="scelta__prezzo">€ <span data-notte="onassis">250</span></span></span>
+        </label>
+      </fieldset>
       <div class="campo">
         <label for="nome">Nome e cognome</label>
         <input id="nome" name="nome" type="text" autocomplete="name" required>
@@ -888,7 +1022,7 @@ a{color:inherit}
       <div class="ospiti">
         <div class="campo">
           <span class="etichetta" id="l-adulti">Adulti</span>
-          <div class="contatore" data-contatore="adulti" data-min="1" data-max="12">
+          <div class="contatore" data-contatore="adulti" data-min="1">
             <button type="button" data-meno aria-label="Un adulto in meno">−</button>
             <output aria-labelledby="l-adulti" aria-live="polite">2</output>
             <button type="button" data-piu aria-label="Un adulto in più">+</button>
@@ -896,7 +1030,7 @@ a{color:inherit}
         </div>
         <div class="campo">
           <span class="etichetta" id="l-bambini">Bambini <span class="aiuto">3–12 anni</span></span>
-          <div class="contatore" data-contatore="bambini" data-min="0" data-max="8">
+          <div class="contatore" data-contatore="bambini" data-min="0">
             <button type="button" data-meno aria-label="Un bambino in meno">−</button>
             <output aria-labelledby="l-bambini" aria-live="polite">0</output>
             <button type="button" data-piu aria-label="Un bambino in più">+</button>
@@ -904,14 +1038,23 @@ a{color:inherit}
         </div>
       </div>
 
+      <p class="capienza" data-capienza aria-live="polite"></p>
+
       <div class="campo">
         <label for="note">Note <span class="aiuto">allergie, intolleranze, richieste per la camera</span></label>
         <textarea id="note" name="note" rows="3"></textarea>
       </div>
 
-      <div class="totale" aria-live="polite">
-        <span>Totale indicativo</span>
-        <strong data-totale>€ 360</strong>
+      <div aria-live="polite">
+        <dl class="voci voci--modulo">
+          <div><dt data-voce-camera>Camera doppia, una notte</dt><dd data-voce-camera-prezzo>€ 160</dd></div>
+          <div><dt data-voce-cenone>Cenone, 2 adulti</dt><dd data-voce-cenone-prezzo>€ 200</dd></div>
+          <div data-voce-bambini hidden><dt>Cenone bambini</dt><dd>da confermare</dd></div>
+        </dl>
+        <div class="totale">
+          <span>Totale indicativo</span>
+          <strong data-totale>€ 360</strong>
+        </div>
       </div>
 
       <button class="pulsante pulsante--oro" type="submit" data-invia>Invia la richiesta</button>
@@ -955,8 +1098,8 @@ a{color:inherit}
 
 <div class="barra" data-barra aria-hidden="true">
   <div class="barra__testo">
-    <strong>€ <span data-prezzo>180</span></strong>
-    <span>a persona, cenone e camera</span>
+    <strong>da € <span data-da>360</span></strong>
+    <span>in due, camera e cenone</span>
   </div>
   <a class="pulsante pulsante--oro" href="#prenota" tabindex="-1">Prenota</a>
 </div>
@@ -966,8 +1109,12 @@ a{color:inherit}
    IMPOSTAZIONI DELL'OFFERTA: modifica qui prezzi e contatti
    ========================================================= */
 const CONFIG = {
-  prezzo: 180,                    // € a persona in camera doppia
-  prezzoBambini: 90,              // € bambini 3–12 anni
+  cenone: 100,                    // € a persona
+  camere: {                       // notte: € per la camera, ospiti: massimo di persone
+    doppia:  { nome: 'Camera doppia', notte: 160, ospiti: 2 },   // 160 + 2 cenoni = 360, cioè 180 a persona
+    jfk:     { nome: 'Suite JFK',     notte: 200, ospiti: 4 },
+    onassis: { nome: 'Suite Onassis', notte: 250, ospiti: 2 }
+  },
   telefono: '+39 0964 86 33 84',  // numero mostrato e chiamato
   email: 'info@clubhotelkennedy.it',
   whatsapp: '',                   // es. '393331234567' (con 39, senza + e spazi). Se vuoto la richiesta parte via email
@@ -987,8 +1134,15 @@ const CONFIG = {
 
   /* ---------- prezzi e contatti dal CONFIG ---------- */
   const wa = CONFIG.whatsapp.replace(/\D/g, '');
-  $$('[data-prezzo]').forEach(el => el.textContent = CONFIG.prezzo.toLocaleString('it-IT'));
-  $$('[data-prezzo-bambini]').forEach(el => el.textContent = CONFIG.prezzoBambini.toLocaleString('it-IT'));
+  const num = n => n.toLocaleString('it-IT');
+  const coppia = id => CONFIG.camere[id].notte + CONFIG.cenone * 2;
+  const riempi = (attr, f) => $$('[data-' + attr + ']').forEach(el => el.textContent = num(f(el.getAttribute('data-' + attr))));
+  riempi('notte', id => CONFIG.camere[id].notte);
+  riempi('coppia', coppia);
+  riempi('testa', id => coppia(id) / 2);
+  riempi('cenone', () => CONFIG.cenone);
+  riempi('cenone-due', () => CONFIG.cenone * 2);
+  riempi('da', () => Math.min(...Object.keys(CONFIG.camere).map(coppia)));
   $$('[data-tel-link]').forEach(el => el.href = 'tel:' + CONFIG.telefono.replace(/[^\d+]/g, ''));
   $$('[data-tel-testo]').forEach(el => el.textContent = CONFIG.telefono);
   $$('[data-email-link]').forEach(el => el.href = 'mailto:' + CONFIG.email);
@@ -1126,54 +1280,63 @@ const CONFIG = {
   }
   if (anima) avviaCielo($('[data-cielo]'));
 
-  /* ---------- portachiavi: oscilla come un pendolo e si gira ---------- */
-  const tag = $('[data-portachiavi]'), carta = $('[data-carta]'), aiuto = $('[data-aiuto]');
-  const pend = { a: 0, v: 0, attivo: false, t: 0 };
-  let tagVisibile = false;
-  function passoPendolo(t){
-    const dt = Math.min(.032, (t - (pend.t || t)) / 1000); pend.t = t;
-    pend.v += (-42 * pend.a - 2.3 * pend.v) * dt;
-    pend.a = clamp(pend.a + pend.v * dt, -38, 38);
-    tag.style.transform = `rotate(${pend.a.toFixed(2)}deg)`;
-    if (Math.abs(pend.a) < .03 && Math.abs(pend.v) < .08) {
-      pend.a = pend.v = 0; tag.style.transform = ''; pend.attivo = false; return;
+  /* ---------- portachiavi: uno per camera, oscillano come pendoli e si girano ---------- */
+  const portachiavi = $$('[data-portachiavi]').map((tag, n) => {
+    const id = tag.dataset.portachiavi, carta = $('.carta', tag), verso = n % 2 ? -1 : 1;
+    const pend = { a: 0, v: 0, attivo: false, t: 0 };
+    const p = { visibile: false, spingi };
+    function passo(t){
+      const dt = Math.min(.032, (t - (pend.t || t)) / 1000); pend.t = t;
+      pend.v += (-42 * pend.a - 2.3 * pend.v) * dt;
+      pend.a = clamp(pend.a + pend.v * dt, -38, 38);
+      tag.style.transform = `rotate(${pend.a.toFixed(2)}deg)`;
+      if (Math.abs(pend.a) < .03 && Math.abs(pend.v) < .08) {
+        pend.a = pend.v = 0; tag.style.transform = ''; pend.attivo = false; return;
+      }
+      requestAnimationFrame(passo);
     }
-    requestAnimationFrame(passoPendolo);
-  }
-  function spingi(dv){
-    if (!anima) return;
-    pend.v += dv;
-    if (!pend.attivo) { pend.attivo = true; pend.t = 0; requestAnimationFrame(passoPendolo); }
-  }
-  function contaPrezzo(){
-    const el = $('[data-conta]'), fino = CONFIG.prezzo, t0 = performance.now(), dur = 1400;
-    (function f(t){
-      const p = clamp((t - t0) / dur, 0, 1);
-      el.textContent = Math.round(fino * (1 - Math.pow(1 - p, 3))).toLocaleString('it-IT');
-      if (p < 1) requestAnimationFrame(f);
-    })(t0);
-  }
-  if (anima && ha) {
-    let primaVolta = true;
-    new IntersectionObserver(([e]) => {
-      tagVisibile = e.isIntersecting;
-      if (tagVisibile && primaVolta) { primaVolta = false; pend.a = 24; spingi(0); contaPrezzo(); }
-    }, { threshold: .4 }).observe(tag);
-    tag.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') spingi(clamp(e.movementX * .7, -14, 14)); });
-  }
-  tag.addEventListener('click', () => {
-    const girata = carta.classList.toggle('girata');
-    tag.setAttribute('aria-pressed', String(girata));
-    tag.setAttribute('aria-label', girata ? 'Gira il portachiavi per tornare al prezzo' : 'Gira il portachiavi per vedere gli orari della camera');
-    aiuto.textContent = girata ? 'Tocca di nuovo per tornare al prezzo' : 'Tocca il portachiavi per girarlo';
-    spingi(girata ? 70 : -70);
+    function spingi(dv){
+      if (!anima) return;
+      pend.v += dv * verso;
+      if (!pend.attivo) { pend.attivo = true; pend.t = 0; requestAnimationFrame(passo); }
+    }
+    function contaPrezzo(){
+      const el = $('[data-conta]', tag), fino = coppia(id), t0 = performance.now(), dur = 1400;
+      (function f(t){
+        const q = clamp((t - t0) / dur, 0, 1);
+        el.textContent = num(Math.round(fino * (1 - Math.pow(1 - q, 3))));
+        if (q < 1) requestAnimationFrame(f);
+      })(t0);
+    }
+    const etichetta = girata => tag.setAttribute('aria-label', CONFIG.camere[id].nome + ' e cenone: ' + (girata
+      ? num(coppia(id) / 2) + ' euro a persona. Gira per il prezzo in due'
+      : num(coppia(id)) + ' euro in due. Gira per il prezzo a persona'));
+    etichetta(false);
+    if (anima && ha) {
+      let primaVolta = true;
+      new IntersectionObserver(([e]) => {
+        p.visibile = e.isIntersecting;
+        if (p.visibile && primaVolta) { primaVolta = false; pend.a = 22 * verso; spingi(0); contaPrezzo(); }
+      }, { threshold: .4 }).observe(tag);
+      tag.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') spingi(clamp(e.movementX * .7, -14, 14) * verso); });
+    }
+    tag.addEventListener('click', () => {
+      const girata = carta.classList.toggle('girata');
+      tag.setAttribute('aria-pressed', String(girata));
+      etichetta(girata);
+      spingi(girata ? 70 : -70);
+    });
+    return p;
   });
 
   /* ---------- nastri che scorrono (accelerano quando scorri la pagina) ---------- */
   const nastri = [];
   if (anima && Element.prototype.animate) {
     $$('[data-nastro]').forEach(el => {
-      const binario = $('.nastro__binario', el);
+      const binario = $('.nastro__binario', el), gruppo = binario.firstElementChild;
+      // su schermi larghi ripete il testo finché riempie tutta la riga
+      const volte = Math.ceil(Math.max(window.innerWidth, window.screen.width) * 1.15 / gruppo.offsetWidth);
+      if (volte > 1) binario.innerHTML = gruppo.outerHTML.repeat(volte * 2);
       nastri.push(binario.animate(
         [{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }],
         { duration: 42000, iterations: Infinity, direction: el.hasAttribute('data-inverso') ? 'reverse' : 'normal' }
@@ -1230,7 +1393,7 @@ const CONFIG = {
       inCoda = false;
       const y = window.scrollY, dy = y - yPrec; yPrec = y;
       aggiornaSerata();
-      if (tagVisibile) spingi(clamp(dy * .5, -16, 16));
+      portachiavi.forEach(p => { if (p.visibile) p.spingi(clamp(dy * .5, -16, 16)); });
       spingiNastri(Math.min(Math.abs(dy) / 30, 2));
       if (y < testa.offsetHeight + 50) muoviFoto();
     };
@@ -1268,26 +1431,48 @@ const CONFIG = {
   }
 
   /* ---------- modulo: ospiti, totale, invio ---------- */
-  const stato = { adulti: 2, bambini: 0 };
-  const totale = $('[data-totale]');
-  const calcola = () => stato.adulti * CONFIG.prezzo + stato.bambini * CONFIG.prezzoBambini;
-  function aggiornaTotale(effetto){
+  const stato = { camera: 'doppia', adulti: 2, bambini: 0 };
+  const totale = $('[data-totale]'), sceltaCamera = $$('input[name="camera"]');
+  const cameraScelta = () => CONFIG.camere[stato.camera];
+  const persone = n => n + (n === 1 ? ' adulto' : ' adulti');
+  const calcola = () => cameraScelta().notte + stato.adulti * CONFIG.cenone;
+  const contatori = {};
+  $$('[data-contatore]').forEach(box => {
+    const chiave = box.dataset.contatore, min = +box.dataset.min;
+    const out = $('output', box), meno = $('[data-meno]', box), piu = $('[data-piu]', box);
+    contatori[chiave] = () => {
+      out.textContent = stato[chiave];
+      meno.disabled = stato[chiave] <= min;
+      piu.disabled = stato.adulti + stato.bambini >= cameraScelta().ospiti;
+    };
+    const cambia = (passo, verso) => {
+      stato[chiave] += passo;
+      if (anima) { out.classList.remove('su', 'giu'); void out.offsetWidth; out.classList.add(verso); }
+      aggiornaModulo(true);
+    };
+    meno.addEventListener('click', () => cambia(-1, 'giu'));
+    piu.addEventListener('click', () => cambia(1, 'su'));
+  });
+  function aggiornaModulo(effetto){
+    const s = cameraScelta();
+    // se la camera è più piccola, riduce prima i bambini e poi gli adulti
+    stato.adulti = Math.min(stato.adulti, s.ospiti);
+    stato.bambini = Math.min(stato.bambini, s.ospiti - stato.adulti);
+    Object.values(contatori).forEach(f => f());
+    sceltaCamera.forEach(r => r.checked = r.value === stato.camera);
+    $('[data-capienza]').textContent = s.nome + ': fino a ' + s.ospiti + ' persone. Se siete di più, scrivilo nelle note.';
+    $('[data-voce-camera]').textContent = s.nome + ', una notte';
+    $('[data-voce-camera-prezzo]').textContent = euro(s.notte);
+    $('[data-voce-cenone]').textContent = 'Cenone, ' + persone(stato.adulti);
+    $('[data-voce-cenone-prezzo]').textContent = euro(stato.adulti * CONFIG.cenone);
+    $('[data-voce-bambini]').hidden = !stato.bambini;
     totale.textContent = euro(calcola());
     if (effetto && anima) { totale.classList.remove('batte'); void totale.offsetWidth; totale.classList.add('batte'); }
   }
-  $$('[data-contatore]').forEach(box => {
-    const chiave = box.dataset.contatore, min = +box.dataset.min, max = +box.dataset.max;
-    const out = $('output', box), meno = $('[data-meno]', box), piu = $('[data-piu]', box);
-    const render = verso => {
-      out.textContent = stato[chiave];
-      meno.disabled = stato[chiave] <= min; piu.disabled = stato[chiave] >= max;
-      if (verso && anima) { out.classList.remove('su', 'giu'); void out.offsetWidth; out.classList.add(verso); }
-      aggiornaTotale(!!verso);
-    };
-    meno.addEventListener('click', () => { stato[chiave] = Math.max(min, stato[chiave] - 1); render('giu'); });
-    piu.addEventListener('click', () => { stato[chiave] = Math.min(max, stato[chiave] + 1); render('su'); });
-    render();
-  });
+  const scegli = id => { stato.camera = id; aggiornaModulo(true); };
+  sceltaCamera.forEach(r => r.addEventListener('change', () => scegli(r.value)));
+  $$('[data-scegli]').forEach(a => a.addEventListener('click', () => scegli(a.dataset.scegli)));
+  aggiornaModulo();
 
   const modulo = $('#modulo'), invia = $('[data-invia]', modulo), errore = $('[data-errore]', modulo), esito = $('[data-esito]', modulo);
   invia.textContent = wa ? 'Invia su WhatsApp' : 'Invia via email';
@@ -1305,16 +1490,17 @@ const CONFIG = {
     if (!ok) { (nome.value.trim() ? tel : nome).focus(); return; }
 
     const righe = [
-      'Buongiorno, vorrei prenotare il pacchetto Cenone al Kennedy (cenone del 31 dicembre 2026 + una notte in hotel).',
+      'Buongiorno, vorrei prenotare il Cenone al Kennedy del 31 dicembre 2026 con una notte in hotel.',
       '',
       'Nome: ' + nome.value.trim(),
       'Telefono: ' + tel.value.trim(),
+      'Sistemazione: ' + cameraScelta().nome + ' (' + euro(cameraScelta().notte) + ')',
       'Adulti: ' + stato.adulti,
       'Bambini (3–12 anni): ' + stato.bambini
     ];
     const note = modulo.note.value.trim();
     if (note) righe.push('Note: ' + note);
-    righe.push('', 'Totale indicativo: ' + euro(calcola()), '', 'Grazie!');
+    righe.push('', 'Totale indicativo: ' + euro(calcola()) + (stato.bambini ? ' (prezzo bambini da confermare)' : ''), '', 'Grazie!');
     const testo = righe.join('\n');
 
     const r = invia.getBoundingClientRect();
@@ -1324,7 +1510,7 @@ const CONFIG = {
       window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(testo), '_blank', 'noopener');
       esito.textContent = 'Abbiamo aperto WhatsApp con la tua richiesta già scritta: premi invia per mandarla all’hotel.';
     } else {
-      window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Prenotazione Cenone al Kennedy') + '&body=' + encodeURIComponent(testo);
+      window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Prenotazione Cenone al Kennedy, ' + cameraScelta().nome) + '&body=' + encodeURIComponent(testo);
       esito.textContent = 'Abbiamo aperto la tua email con la richiesta già scritta: premi invia per mandarla all’hotel.';
     }
     esito.hidden = false;
